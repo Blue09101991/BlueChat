@@ -1,0 +1,22 @@
+{
+  "name": "chatroom",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c blue,magenta \"npm run dev -w apps/server\" \"npm run dev -w apps/web\"",
+    "db:up": "docker compose up -d postgres",
+    "db:migrate": "npm run db:migrate -w apps/server",
+    "db:deploy": "npm run db:deploy -w apps/server",
+    "db:studio": "npm run db:studio -w apps/server",
+    "build": "npm run build -w apps/server && npm run build -w apps/web",
+    "pm2:start": "pm2 start ecosystem.config.cjs",
+    "pm2:stop": "pm2 stop ecosystem.config.cjs",
+    "pm2:restart": "pm2 restart ecosystem.config.cjs",
+    "pm2:delete": "pm2 delete ecosystem.config.cjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
